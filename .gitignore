@@ -1,0 +1,21 @@
+# Your own values and keys. Never commit these.
+Local.xcconfig
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.pem
+*.key
+*.mobileprovision
+
+# Made by XcodeGen and Xcode. The project file can hold your team ID, so it stays out too.
+*.xcodeproj
+Generated/
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+.DS_Store
+__pycache__/

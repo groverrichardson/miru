@@ -1,0 +1,13 @@
+DEFINE SCHEMA
+
+    RECORD TYPE HubEntry (
+        "___createTime" TIMESTAMP,
+        "___modTime"    TIMESTAMP QUERYABLE,
+        "___recordID"   REFERENCE,
+        box             BYTES,
+        family          STRING QUERYABLE,
+        tag             STRING QUERYABLE,
+        GRANT WRITE TO "_creator",
+        GRANT CREATE TO "_icloud",
+        GRANT READ TO "_world"
+    );

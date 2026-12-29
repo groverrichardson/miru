@@ -1,0 +1,292 @@
+{
+ "users": [
+  {
+   "id": 101,
+   "title": "Alex",
+   "admin": true,
+   "limits": null
+  },
+  {
+   "id": 102,
+   "title": "Mia",
+   "admin": false,
+   "limits": "G,PG"
+  },
+  {
+   "id": 103,
+   "title": "Theo",
+   "admin": false,
+   "limits": "G"
+  },
+  {
+   "id": 104,
+   "title": "June",
+   "admin": false,
+   "limits": "G,PG,PG-13"
+  },
+  {
+   "id": 105,
+   "title": "Sam",
+   "admin": false,
+   "limits": null
+  }
+ ],
+ "sections": [
+  {
+   "key": "1",
+   "type": "movie",
+   "title": "Sample Movies"
+  },
+  {
+   "key": "2",
+   "type": "show",
+   "title": "Sample Shows"
+  },
+  {
+   "key": "3",
+   "type": "movie",
+   "title": "Sample Movies for Grown-ups"
+  }
+ ],
+ "movies": [
+  {
+   "key": 11,
+   "section": "1",
+   "title": "The Elephant Who Painted the Sky",
+   "year": 2024,
+   "rating": "G",
+   "genres": [
+    "Animation",
+    "Family"
+   ],
+   "summary": "Every evening somebody has to paint the sunset. Tonight it is Ollo's turn, and he is out of orange."
+  },
+  {
+   "key": 12,
+   "section": "1",
+   "title": "Little Fox, Big Moon",
+   "year": 2023,
+   "rating": "G",
+   "genres": [
+    "Animation",
+    "Family"
+   ],
+   "summary": "A small fox follows the moon to the edge of the woods and finds out who switches it on."
+  },
+  {
+   "key": 13,
+   "section": "1",
+   "title": "Penguin Post",
+   "year": 2025,
+   "rating": "G",
+   "genres": [
+    "Animation",
+    "Adventure"
+   ],
+   "summary": "One letter, one iceberg, and the slowest mail boat in the south."
+  },
+  {
+   "key": 14,
+   "section": "1",
+   "title": "The Turtle Express",
+   "year": 2022,
+   "rating": "G",
+   "genres": [
+    "Animation",
+    "Family"
+   ],
+   "summary": "It is never on time, but nobody has ever wanted to get off."
+  },
+  {
+   "key": 15,
+   "section": "1",
+   "title": "Lion Learns to Whisper",
+   "year": 2021,
+   "rating": "PG",
+   "genres": [
+    "Animation",
+    "Comedy",
+    "Family"
+   ],
+   "summary": "The loudest lion on the hill gets a job at the library."
+  },
+  {
+   "key": 16,
+   "section": "1",
+   "title": "Owl Night School",
+   "year": 2024,
+   "rating": "PG",
+   "genres": [
+    "Animation",
+    "Fantasy"
+   ],
+   "summary": "Class starts at midnight. Don't be early."
+  },
+  {
+   "key": 17,
+   "section": "1",
+   "title": "Koala Can't Sleep",
+   "year": 2025,
+   "rating": "G",
+   "genres": [
+    "Animation",
+    "Family"
+   ],
+   "summary": "Twenty hours in, and there are only four to go."
+  },
+  {
+   "key": 18,
+   "section": "1",
+   "title": "Dolphin Radio",
+   "year": 2020,
+   "rating": "G",
+   "genres": [
+    "Animation",
+    "Music",
+    "Family"
+   ],
+   "summary": "All the hits, from the bottom of the bay."
+  },
+  {
+   "key": 19,
+   "section": "1",
+   "title": "Bear With Me",
+   "year": 2023,
+   "rating": "PG",
+   "genres": [
+    "Animation",
+    "Adventure",
+    "Family"
+   ],
+   "summary": "Two friends, one map, and a very long way round to the honey."
+  },
+  {
+   "key": 31,
+   "section": "3",
+   "title": "The Quiet Ledger",
+   "year": 2019,
+   "rating": "R",
+   "genres": [
+    "Drama"
+   ],
+   "summary": "An accountant finds one number that will not add up."
+  },
+  {
+   "key": 32,
+   "section": "3",
+   "title": "Harbor at Four",
+   "year": 2022,
+   "rating": "PG-13",
+   "genres": [
+    "Drama",
+    "Mystery"
+   ],
+   "summary": "A ferry arrives with nobody on it."
+  }
+ ],
+ "shows": [
+  {
+   "key": 21,
+   "section": "2",
+   "title": "Hedgehog & Co.",
+   "year": 2024,
+   "rating": "TV-Y",
+   "genres": [
+    "Children",
+    "Animation"
+   ],
+   "summary": "A very small repair shop for very small problems.",
+   "episodes": [
+    "The Squeaky Gate",
+    "Lost Button",
+    "Rain on Tuesday",
+    "The Big Little Parade"
+   ]
+  },
+  {
+   "key": 22,
+   "section": "2",
+   "title": "Frog Pond Science",
+   "year": 2023,
+   "rating": "TV-G",
+   "genres": [
+    "Children",
+    "Educational"
+   ],
+   "summary": "Questions from the lily pad, answered with a splash.",
+   "episodes": [
+    "Why Is Mud Muddy?",
+    "How Rain Works",
+    "What Floats?",
+    "Loud and Quiet"
+   ]
+  },
+  {
+   "key": 23,
+   "section": "2",
+   "title": "Zebra Crossing",
+   "year": 2025,
+   "rating": "TV-Y7",
+   "genres": [
+    "Animation",
+    "Comedy"
+   ],
+   "summary": "The busiest corner in the savanna, and the one zebra who keeps it moving.",
+   "episodes": [
+    "Rush Hour",
+    "The New Sign",
+    "Left Is Right"
+   ]
+  }
+ ],
+ "collections": [
+  {
+   "key": 41,
+   "section": "1",
+   "title": "Bedtime Favorites",
+   "items": [
+    12,
+    16,
+    17
+   ]
+  },
+  {
+   "key": 42,
+   "section": "2",
+   "title": "Educational Fun",
+   "items": [
+    22
+   ]
+  }
+ ],
+ "wishes": [
+  {
+   "key": "w1",
+   "type": "movie",
+   "title": "The Giraffe in the Attic",
+   "year": 2025,
+   "rating": "G"
+  },
+  {
+   "key": "w2",
+   "type": "movie",
+   "title": "Monkey Weather",
+   "year": 2024,
+   "rating": "G"
+  },
+  {
+   "key": "w3",
+   "type": "show",
+   "title": "Hippo High Tide",
+   "year": 2025,
+   "rating": "TV-Y"
+  },
+  {
+   "key": "w4",
+   "type": "movie",
+   "title": "Panda Minds the Shop",
+   "year": 2026,
+   "rating": "G"
+  }
+ ]
+}

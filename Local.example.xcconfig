@@ -1,0 +1,10 @@
+// Copy this file to Local.xcconfig and fill in the copy. Git ignores the copy, not this file, so put nothing in here.
+
+// Your Apple team ID, ten letters and numbers. Xcode shows it under Settings, Accounts.
+DEVELOPMENT_TEAM =
+
+// Any name of your own that nobody else uses, written like a web address backwards.
+MIRU_BUNDLE_ID = com.yourname.miru
+
+// YES needs a paid Apple developer account. See "Turning on iCloud" in the README.
+MIRU_ICLOUD = NO

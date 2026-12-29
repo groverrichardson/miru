@@ -1,0 +1,156 @@
+name: Miru
+options:
+  deploymentTarget:
+    iOS: "26.0"
+    tvOS: "26.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config.xcconfig
+  Release: Config.xcconfig
+packages:
+  MPVKit:
+    url: https://github.com/mpvkit/MPVKit
+    exactVersion: 1.0.0
+  GoogleCast:
+    url: https://github.com/googlecast/google-cast-ios-sdk
+    exactVersion: 4.8.6
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+targetTemplates:
+  Base:
+    type: application
+    dependencies:
+      - package: MPVKit
+        product: MPVKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(MIRU_BUNDLE_ID)
+        GENERATE_INFOPLIST_FILE: "YES"
+        ASSETCATALOG_COMPILER_APPICON_NAME: MiruIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: $(MIRU_ENTITLEMENTS_$(MIRU_ICLOUD))
+        OTHER_LDFLAGS: "$(inherited) -ObjC"
+targets:
+  # iPhone and iPad
+  Miru:
+    templates: [Base]
+    platform: iOS
+    preBuildScripts:
+      - name: Version fits Google speakers
+        script: bash "$SRCROOT/tools/check-version.sh"
+        basedOnDependencyAnalysis: false
+    sources:
+      - Shared
+      - App
+      - Edition/Shared
+      - Edition/Phone
+      - Edition/PhoneIcon.xcassets
+      - path: Edition/Sounds
+        buildPhase: resources
+      - path: Edition/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: Edition/Sample
+        buildPhase: resources
+    dependencies:
+      - package: GoogleCast
+        product: GoogleCastDynamic
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1,2"
+        PRODUCT_NAME: Miru
+    info:
+      path: Generated/Miru-Info.plist
+      properties:
+        CFBundleDisplayName: Miru
+        MiruICloud: $(MIRU_ICLOUD)
+        UILaunchScreen:
+          UIColorName: LaunchSky
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UIBackgroundModes: [audio, remote-notification]
+        # miru-family://family?code=... from the square on a parent's phone. The same word as Edition.scheme.
+        CFBundleURLTypes:
+          - CFBundleURLName: $(MIRU_BUNDLE_ID)
+            CFBundleURLSchemes: [miru-family]
+        NSAlarmKitUsageDescription: Rings your family's schedule alarms, like time to get ready for school, even when Miru is closed.
+        NSMicrophoneUsageDescription: Lets your family search, name a playlist or add a task by talking.
+        NSSpeechRecognitionUsageDescription: Turns what is said into words, and listens to what's playing to get the captions right. It stays on this device.
+        NSAppleMusicUsageDescription: Plays songs from Apple Music on the Listen tab and lets kids save their favorites.
+        NSLocalNetworkUsageDescription: Finds and plays from your Plex server at home, keeps your family's devices in step, and finds Google speakers and Miru on your TVs.
+        NSBonjourServices: [_googlecast._tcp, _CC1AD845._googlecast._tcp, _miru._tcp, _miruhub._tcp]
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSAllowsArbitraryLoadsForMedia: true
+        ITSAppUsesNonExemptEncryption: false
+  # Apple TV
+  MiruTV:
+    templates: [Base]
+    platform: tvOS
+    sources:
+      - Shared
+      - AppTV
+      - Edition/Shared
+      - Edition/TV
+      - Edition/TVIcon.xcassets
+      - path: Edition/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: Edition/Sample
+        buildPhase: resources
+      - path: App/Resources/VoiceLines
+        group: Shared
+      # The phone's Apple Music code works on the TV as it is.
+      - path: App/Listen/AppleMusic.swift
+        group: Shared
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "3"
+        PRODUCT_NAME: MiruTV
+    info:
+      path: Generated/MiruTV-Info.plist
+      properties:
+        CFBundleDisplayName: Miru
+        MiruICloud: $(MIRU_ICLOUD)
+        UILaunchScreen:
+          UIColorName: LaunchSky
+        UIRequiredDeviceCapabilities: [arm64]
+        UIBackgroundModes: [audio]
+        NSLocalNetworkUsageDescription: Finds and plays from your Plex server at home, keeps your family's devices in step, and lets your phone work Miru like a remote.
+        NSBonjourServices: [_miru._tcp, _miruhub._tcp]
+        NSAppleMusicUsageDescription: Plays songs from Apple Music on the Listen tab and lets kids save their favorites.
+        NSSpeechRecognitionUsageDescription: Listens to what's playing to get the captions right. It stays on this device.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSAllowsArbitraryLoadsForMedia: true
+        ITSAppUsesNonExemptEncryption: false
+  MiruTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: Miru
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: "YES"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Miru.app/Miru"
+schemes:
+  Miru:
+    build:
+      targets:
+        Miru: all
+    run:
+      config: Debug
+    test:
+      targets: [MiruTests]
+  MiruTV:
+    build:
+      targets:
+        MiruTV: all
+    run:
+      config: Debug

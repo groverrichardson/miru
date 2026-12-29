@@ -1,0 +1,11 @@
+// Nothing to change here. Your own values go into Local.xcconfig, which git ignores, so your team ID can't end up in a
+// commit. Copy Local.example.xcconfig to Local.xcconfig and fill it in. Without that file the app builds for a simulator.
+
+DEVELOPMENT_TEAM =
+MIRU_BUNDLE_ID = com.example.miru
+MIRU_ICLOUD = NO
+
+MIRU_ENTITLEMENTS_NO =
+MIRU_ENTITLEMENTS_YES = Edition/ICloud.entitlements
+
+#include? "Local.xcconfig"
