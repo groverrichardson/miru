@@ -45,4 +45,4 @@ The texts of the LGPL and the GPL it refers to are in [Licenses](Licenses).
 - Ages and stars from **Common Sense Media** come through your own Plex server.
 
 ## Made for Miru
-The chore animals, the timer's music and sounds, and the made-up movies and family were made for this app.
+The chore animals, the timer's music and sounds, the made-up family, and the made-up films and shows for kids and grown-ups with their pictures were made for this app.

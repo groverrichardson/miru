@@ -1,7 +1,7 @@
 import AVFoundation
 import Foundation
 
-/// "Look around first": the invented family and library, inside the app, for anybody who has no Plex
+/// "Look around first": an invented family and library inside the app, for anybody who has no Plex
 /// at hand (Apple's reviewer too). It answers in Plex's place, so every screen works the way it really does.
 ///
 /// Nothing in it touches real data. While it's on, sign-ins stay in memory, settings and lists go to their own files,
@@ -78,7 +78,8 @@ final class SampleMemory: @unchecked Sendable {
     func clear() { lock.withLock { kept = [:] } }
 }
 
-/// Plex's answers for the invented library. Only what the app asks for.
+/// Plex's answers for the invented library. Only what the app asks for. Kids get the cartoons, grown-ups get the
+/// films and shows made for them, and only grown-ups have Live TV.
 private final class SampleShelf: @unchecked Sendable {
     private struct Library: Decodable {
         struct User: Decodable { let id: Int; let title: String; let admin: Bool; let limits: String? }
@@ -97,9 +98,9 @@ private final class SampleShelf: @unchecked Sendable {
 
     // What somebody changes while looking around. Gone when they leave.
     private var labels: [String: Set<String>] = [:]
-    private var offsets: [Int: Int] = [13: 27_000]
+    private var offsets: [Int: Int] = [13: 27_000, 31: 21_000, 32: 38_000, 5101: 12_000]
     private var watched: [Int: Int] = [:]
-    private var wanted: [Int: [String]] = [:]
+    private var wanted: [Int: [String]] = [101: ["sample33", "sample52", "sample34", "sample54"], 105: ["sample32", "sample53"]]
     private var filters: [Int: (movies: String, shows: String)] = [:]
     private var playlists: [(id: Int, user: Int, title: String, items: [Int])] = []
 
@@ -157,8 +158,12 @@ private final class SampleShelf: @unchecked Sendable {
         return ("contentRating=" + list.replacingOccurrences(of: ",", with: "%2C"), "contentRating=" + shows.joined(separator: "%2C"))
     }
 
-    /// The same rule Plex has: the rating is on the list, or the title has an allowed label.
+    private func grownUp(_ user: Int) -> Bool { library.users.first { $0.id == user }?.limits == nil }
+    private func shelves(_ user: Int) -> Set<String> { grownUp(user) ? ["3", "4"] : ["1", "2"] }
+
+    /// The side's own shelves first. Then the same rule Plex has: the rating is on the list, or the title has an allowed label.
     private func fits(_ item: Entry, _ user: Int) -> Bool {
+        guard shelves(user).contains("\(item["librarySectionID"] ?? "")") else { return false }
         let limit = limits(user), filter = PlexFilterString((item["type"] as? String) == "movie" ? limit.movies : limit.shows)
         let ratings = filter.values("contentRating")
         guard !ratings.isEmpty else { return true }
@@ -173,23 +178,61 @@ private final class SampleShelf: @unchecked Sendable {
              "thumb": Sample.picture("\(wish.key)-poster")?.absoluteString ?? "", "summary": "A made-up title, for trying the wish list.",
              "Genre": [["tag": "Animation"], ["tag": "Family"]], "addedAt": now]
         }
+        // A grown-up's catalog is their own films and shows, so their watchlist never shows a cartoon.
+        func own(_ title: Library.Title, _ kind: String) -> Entry {
+            common(title, kind).merging(["ratingKey": "sample\(title.key)", "thumb": Sample.picture("\(title.key)-poster")?.absoluteString ?? ""]) { $1 }
+        }
+        let catalog: [Entry] = grownUp(user)
+            ? library.movies.filter { shelves(user).contains($0.section) }.map { own($0, "movie") } + library.shows.filter { shelves(user).contains($0.section) }.map { own($0, "show") }
+            : library.wishes.map(entry)
+        func called(_ keys: [String]) -> [Entry] { catalog.filter { keys.contains($0["ratingKey"].map { "\($0)" } ?? "") } }
         if path.contains("userState") { return ["MediaContainer": ["UserState": [Entry]()]] }
         if path.contains("/actions/"), let key = query["ratingKey"] {
             wanted[user, default: []].removeAll { $0 == key }
             if path.contains("addToWatchlist") { wanted[user, default: []].append(key) }
             return [:]
         }
-        if path.contains("watchlist/all") { return box(library.wishes.filter { wanted[user, default: []].contains($0.key) }.map(entry)) }
+        if path.contains("watchlist/all") { return box(called(wanted[user, default: []])) }
         if path.contains("/library/metadata/") {
             let keys = (path.split(separator: "/").last ?? "").split(separator: ",").map(String.init)
-            return box(library.wishes.filter { keys.contains($0.key) }.map(entry))
+            return box(called(keys))
         }
         if path.contains("search") {
             let words = (query["query"] ?? "").lowercased().split(separator: " ")
-            let hits = library.wishes.filter { wish in words.contains { wish.title.lowercased().contains($0) } }
-            return ["MediaContainer": ["SearchResults": [["id": "external", "SearchResult": hits.map { ["score": 1, "Metadata": entry($0)] as Entry }] as Entry]]]
+            let hits = catalog.filter { one in words.contains { (one["title"] as? String ?? "").lowercased().contains($0) } }
+            return ["MediaContainer": ["SearchResults": [["id": "external", "SearchResult": hits.map { ["score": 1, "Metadata": $0] as Entry }] as Entry]]]
         }
-        return box(library.wishes.map(entry))
+        return box(catalog)
+    }
+
+    // MARK: Live TV
+
+    private static let guide = "sample.epg:1"
+
+    /// Three made-up channels of the grown-ups' films and shows, on the half hour, from a little before now.
+    private func onAir(_ user: Int) -> [Entry] {
+        let films = library.movies.filter { shelves(user).contains($0.section) }.map(movie)
+        let parts = library.shows.filter { shelves(user).contains($0.section) }.flatMap(episodes)
+        let channels: [(number: String, name: String, items: [Entry], minutes: Int)] = [
+            ("2", "Movie House", films, 120), ("3", "Sunday Table", parts, 30), ("4", "Late Mystery", films.reversed(), 90),
+        ]
+        var grid: [Entry] = []
+        for channel in channels where !channel.items.isEmpty {
+            var start = now / 1800 * 1800 - 1800
+            for index in 0..<(40 * 60 / channel.minutes) {
+                var item = channel.items[index % channel.items.count]
+                let poster = (item["thumb"] as? String).flatMap { Sample.picture($0)?.absoluteString } ?? ""
+                item["thumb"] = poster
+                item["grandparentThumb"] = (item["grandparentThumb"] as? String).flatMap { Sample.picture($0)?.absoluteString } ?? poster
+                item["art"] = ((item["grandparentArt"] ?? item["art"]) as? String).flatMap { Sample.picture($0 + ".jpg")?.absoluteString } ?? poster
+                item["Media"] = [["channelVcn": channel.number, "channelCallSign": "\(channel.number) \(channel.name)",
+                                  "channelThumb": Sample.picture("ch\(channel.number).jpg")?.absoluteString ?? "",
+                                  "beginsAt": start, "endsAt": start + channel.minutes * 60] as Entry]
+                grid.append(item)
+                start += channel.minutes * 60
+            }
+        }
+        return grid
     }
 
     // MARK: The server
@@ -273,9 +316,11 @@ private final class SampleShelf: @unchecked Sendable {
         switch path {
         case "/", "/identity": return ["MediaContainer": ["machineIdentifier": Sample.server.id, "size": 0] as Entry]
         case "/library/sections":
-            let grownUp = library.users.first { $0.id == user }?.limits == nil
-            let shown = library.sections.filter { grownUp || $0.key != "3" }.map { ["key": $0.key, "type": $0.type, "title": $0.title] }
+            let shown = library.sections.filter { shelves(user).contains($0.key) }.map { ["key": $0.key, "type": $0.type, "title": $0.title] }
             return ["MediaContainer": ["size": shown.count, "Directory": shown] as Entry]
+        case "/livetv/dvrs":
+            return ["MediaContainer": ["Dvr": grownUp(user) ? [["epgIdentifier": Self.guide]] : [Entry]()] as Entry]
+        case "/\(Self.guide)/grid": return box(grownUp(user) ? onAir(user) : [])
         case "/library/all":
             if let id = query["id"].flatMap({ Int($0) }) { return box(find(id).map { [$0] } ?? []) }
             return box(everything.filter { $0["guid"] as? String == query["guid"] })
@@ -288,8 +333,8 @@ private final class SampleShelf: @unchecked Sendable {
             }] as Entry]
         case "/hubs":
             let rows: [(String, String, String, [Entry])] = [
-                ("Recently Added Movies", "movie", "/library/sections/1/all?type=1", library.movies.map(movie)),
-                ("Recently Added Shows", "show", "/library/sections/2/all?type=2", library.shows.map(show)),
+                ("Recently Added Movies", "movie", "/library/sections/\(grownUp(user) ? 3 : 1)/all?type=1", library.movies.map(movie)),
+                ("Recently Added Shows", "show", "/library/sections/\(grownUp(user) ? 4 : 2)/all?type=2", library.shows.map(show)),
             ]
             return ["MediaContainer": ["size": 2, "Hub": rows.map { ["title": $0.0, "type": $0.1, "hubIdentifier": "home.\($0.1)", "key": $0.2, "Metadata": $0.3.filter { fits($0, user) }] as Entry }] as Entry]
         case "/:/timeline":

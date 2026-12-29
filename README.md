@@ -4,7 +4,17 @@ A player for your own Plex server, with a side for the kids and a side for you. 
 
 **This is public code, free for families.** You can read it, build it for your own family and change it. You can't sell it or use it in a business. See [What you can't do with it](#what-you-cant-do-with-it).
 
+It's one app with two sides, one for you and one for your kids.
+
+![The grown-ups' home screen on an iPhone](pictures/iphone-grownups-home.png)
+
+![The grown-ups' home screen on Apple TV](pictures/tv-grownups-home.png)
+
 ![A kid's home screen on an iPad, with made-up movies](pictures/ipad-kids-home.png)
+
+![A kid's home screen on Apple TV](pictures/tv-kids-home.png)
+
+![The page for your own server and keys](pictures/your-server-and-keys.png)
 
 Every movie, picture and person in the pictures on this page is made up.
 
@@ -22,10 +32,6 @@ Every movie, picture and person in the pictures on this page is made up.
 - A player for most kinds of files, with subtitles that can line themselves up.
 - Live TV, downloads, and your phone as a remote for the TV.
 - Wishes from the kids, to say yes or no to.
-
-![The grown-ups' home screen on an iPhone](pictures/iphone-grownups-home.png)
-
-![A kid's home screen on Apple TV](pictures/tv-kids-home.png)
 
 ## What you need
 
@@ -48,8 +54,6 @@ Some parts need something more:
 | Apple Music | A subscription, and MusicKit switched on for your app at Apple, which needs a paid developer account | The Music side stays empty |
 | The same settings on every device | iCloud, which needs a paid developer account | Settings stay on each device, and the Kids' Hub works on the home Wi-Fi |
 | Recorded voices | Your own ElevenLabs key and a voice you may use | Your device's own voice reads the lines |
-
-![The page for your own server and keys](pictures/your-server-and-keys.png)
 
 In the app, **Parents, Your server and keys** shows what's connected, what each thing is for and what works without it.
 

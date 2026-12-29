@@ -32,7 +32,7 @@ final class LiveGuide {
         // The title list loads alongside, so the cards open with their pictures.
         let titles = Task { await loadTitles(session: session) }
         defer { loaded = true }
-        if data.isEmpty, let saved = try? Data(contentsOf: Self.cacheURL) {
+        if data.isEmpty, let saved = savedGuide {
             let guide = LiveGuideData.parse(saved)
             if !guide.isEmpty {
                 data = guide
@@ -47,13 +47,24 @@ final class LiveGuide {
                 data = guide
                 usingSavedCopy = false
                 loadedAt = Date()
-                try? fresh.write(to: Self.cacheURL, options: .atomic)
+                keep(fresh)
             }
         } else {
             // The laptop may be asleep. Look for it again next time.
             server = nil
         }
         await titles.value
+    }
+
+    /// The made-up guide is never saved, and a saved real one never shows while somebody looks around.
+    private var savedGuide: Data? {
+        if Sample.isOn { return nil }
+        return try? Data(contentsOf: Self.cacheURL)
+    }
+
+    private func keep(_ guide: Data) {
+        if Sample.isOn { return }
+        try? guide.write(to: Self.cacheURL, options: .atomic)
     }
 
     // MARK: Pictures

@@ -45,7 +45,12 @@
   {
    "key": "3",
    "type": "movie",
-   "title": "Sample Movies for Grown-ups"
+   "title": "Sample Movies"
+  },
+  {
+   "key": "4",
+   "type": "show",
+   "title": "Sample Shows"
   }
  ],
  "movies": [
@@ -163,25 +168,49 @@
   {
    "key": 31,
    "section": "3",
-   "title": "The Quiet Ledger",
-   "year": 2019,
-   "rating": "R",
+   "title": "Lanterns at Low Tide",
+   "year": 2024,
+   "rating": "PG-13",
    "genres": [
-    "Drama"
+    "Drama",
+    "Romance"
    ],
-   "summary": "An accountant finds one number that will not add up."
+   "summary": "A ferryman sets lights on the water to bring one person home."
   },
   {
    "key": 32,
    "section": "3",
-   "title": "Harbor at Four",
-   "year": 2022,
+   "title": "Red Canyon Road",
+   "year": 2023,
+   "rating": "R",
+   "genres": [
+    "Thriller"
+   ],
+   "summary": "A driver takes the one road nobody comes back along."
+  },
+  {
+   "key": 33,
+   "section": "3",
+   "title": "Far Side of Juniper",
+   "year": 2025,
    "rating": "PG-13",
    "genres": [
-    "Drama",
-    "Mystery"
+    "Science Fiction",
+    "Drama"
    ],
-   "summary": "A ferry arrives with nobody on it."
+   "summary": "One astronaut lands where the radio stops working."
+  },
+  {
+   "key": 34,
+   "section": "3",
+   "title": "The Winter Boat",
+   "year": 2023,
+   "rating": "PG-13",
+   "genres": [
+    "Adventure",
+    "Drama"
+   ],
+   "summary": "Two sisters sail north before the ice closes the harbor."
   }
  ],
  "shows": [
@@ -237,6 +266,76 @@
     "The New Sign",
     "Left Is Right"
    ]
+  },
+  {
+   "key": 51,
+   "section": "4",
+   "title": "Night Train to Oslo",
+   "year": 2025,
+   "rating": "TV-14",
+   "genres": [
+    "Mystery",
+    "Drama"
+   ],
+   "summary": "Eight passengers, eight stops and one missing suitcase.",
+   "episodes": [
+    "The First Stop",
+    "Seat Twelve",
+    "Lost Luggage",
+    "The Night Crossing"
+   ]
+  },
+  {
+   "key": 52,
+   "section": "4",
+   "title": "The Quiet Detective",
+   "year": 2022,
+   "rating": "TV-14",
+   "genres": [
+    "Crime",
+    "Mystery"
+   ],
+   "summary": "A detective who hardly speaks solves what louder people miss.",
+   "episodes": [
+    "Blinds Drawn",
+    "The Second Key",
+    "Nothing Said"
+   ]
+  },
+  {
+   "key": 53,
+   "section": "4",
+   "title": "Dinner at Mabel’s",
+   "year": 2024,
+   "rating": "TV-14",
+   "genres": [
+    "Comedy",
+    "Drama"
+   ],
+   "summary": "A family meets every Sunday and someone always tells too much.",
+   "episodes": [
+    "The Empty Chair",
+    "Second Helpings",
+    "Who Told",
+    "The Good Plates"
+   ]
+  },
+  {
+   "key": 54,
+   "section": "4",
+   "title": "The Glass Orchard",
+   "year": 2025,
+   "rating": "TV-14",
+   "genres": [
+    "Drama",
+    "Fantasy"
+   ],
+   "summary": "A widow reopens an orchard that seems to remember everyone.",
+   "episodes": [
+    "First Frost",
+    "The Old Grafts",
+    "Windfall"
+   ]
   }
  ],
  "collections": [
@@ -256,6 +355,24 @@
    "title": "Educational Fun",
    "items": [
     22
+   ]
+  },
+  {
+   "key": 43,
+   "section": "3",
+   "title": "By the Water",
+   "items": [
+    31,
+    34
+   ]
+  },
+  {
+   "key": 44,
+   "section": "4",
+   "title": "Sunday Mysteries",
+   "items": [
+    51,
+    52
    ]
   }
  ],
